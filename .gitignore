@@ -1,0 +1,65 @@
+# Ambiente
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+
+# Pesos de modelo — baixar do Drive (ver README)
+models/
+fashionclip_trained/
+runs/
+*.pt
+*.pth
+*.joblib
+
+# Vídeos, frames e datasets (grandes demais para o git)
+**/videos/*
+!**/videos/*_30s.mp4
+data/
+# exceção: jogos de demonstração do site (dados sintéticos, pequenos)
+!frontend/src/data/
+teste/
+*.zip
+*.mp4
+# exceção: clipes curtos que o próprio site exibe
+!frontend/public/**/*.mp4
+*.avi
+*.mov
+*.inprogress.*
+
+# Saídas do pipeline
+outputs/
+
+# Frame sem jogadores gerado pelo tuner a partir do vídeo (até ~12 MB)
+**/frames/homography/*_median.png
+
+# Calibração: o JSON é pequeno e versionado; a imagem de conferência não
+**/assets/calibration/*.png
+**/assets/calibration/conferencia/*.png
+
+# Grafo do graphify (gerado localmente com `graphify update .`)
+graphify-out/
+
+# Configuração pessoal do Claude Code (hooks, skills); cada um mantém a sua
+.claude/
+
+# OS
+.DS_Store
+
+# Front-end (Next.js)
+node_modules/
+.next/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts
+.env*.local
+
+# Supabase CLI
+supabase/.branches/
+supabase/.temp/
+
+# Builds de pacotes Python
+dist/
+build/
+*.egg-info/
